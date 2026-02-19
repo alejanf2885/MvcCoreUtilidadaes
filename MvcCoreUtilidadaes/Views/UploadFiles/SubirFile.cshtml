@@ -1,0 +1,54 @@
+﻿<div class="container vh-100 d-flex justify-content-center align-items-center bg-light">
+    <div class="card shadow-lg border-0 rounded-4" style="width: 100%; max-width: 520px;">
+
+        <div class="card-body p-5">
+
+            <!-- Título -->
+            <h2 class="text-center text-primary fw-bold mb-4">
+                <i class="bi bi-cloud-upload me-2"></i>
+                Subir Fichero .NET Core
+            </h2>
+
+            <!-- Formulario -->
+            <form method="post" enctype="multipart/form-data">
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold text-secondary">
+                        Seleccione un fichero
+                    </label>
+
+                    <input type="file" name="fichero"
+                           class="form-control form-control-lg shadow-sm" />
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit"
+                            class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                        <i class="bi bi-upload me-2"></i>
+                        Subir Fichero
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Vista previa imagen -->
+            @if (ViewData["FILENAME"] != null)
+            {
+                <div class="text-center mt-4">
+                    <img src="~/uploads/@ViewData["FILENAME"]"
+                         class="img-fluid rounded-3 shadow-sm border"
+                         style="max-height: 250px;" />
+                </div>
+            }
+
+            <!-- Mensaje -->
+            @if (ViewData["MENSAJE"] != null)
+            {
+                <div class="alert alert-info text-center mt-4 rounded-3 shadow-sm">
+                    @ViewData["MENSAJE"]
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
